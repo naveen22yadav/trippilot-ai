@@ -8,7 +8,7 @@ Built for the hackathon theme **Think, Don't Just Ask**, **TripPilot AI** is a f
 
 ## Features
 
-- **Landing Page**: Clean travel-startup design system (warm off-white, deep navy, teal), live destination catalog, How It Works, Features, and instant Demo entry.
+- **Landing Page**: Clean editorial travel-product design system (warm stone neutrals, charcoal ink, deep forest-pine accents, terracotta alerts, Newsreader serif + Inter UI typography), live destination catalog, workflow overview, capabilities, and instant Demo entry.
 - **Smart Trip Creation**: Full form validation, automatic trip duration calculation, live INR budget preview, interests, style, transport & accommodation preferences.
 - **AI Destination Recommendation**: Ranks destinations by budget fit, season, duration, and activity overlap with match scores and reasoning.
 - **AI Itinerary Generator**: Day-wise Morning/Afternoon/Evening timeline with weather badges, edit/add/remove activity modals, single-day regeneration, and full itinerary regeneration.
@@ -49,6 +49,7 @@ trippilot-ai/
     .env.example
     server.js
   .gitignore
+  DISCLOSURE.md
   README.md
 ```
 
@@ -191,3 +192,9 @@ Base URL: `http://localhost:5000/api`
    - Output directory: `dist`
    - Set `VITE_API_BASE_URL` to your deployed backend URL (e.g. `https://trippilot-api.onrender.com/api`).
    - Add SPA rewrite fallback (`/* -> /index.html`).
+
+---
+
+## Disclosure & Transparency
+
+See [DISCLOSURE.md](./DISCLOSURE.md) for the full hackathon disclosure covering AI-assisted development, Demo Mode vs. live API behavior, INR estimate disclaimers, third-party attributions, security practices, and known limitations.
