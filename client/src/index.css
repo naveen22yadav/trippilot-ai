@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #141413;
+    background-color: #FAF9F7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.022em;
+  }
+}
+
+/* Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(94vw, 600px);
+  width: 100%;
+}
+
+dialog::backdrop {
+  background: rgba(20, 20, 19, 0.45);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Post-interaction form validation (:user-invalid) */
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #a64b2f !important;
+  background-color: #fbf4f1 !important;
+}
+
+.field-error {
+  display: none;
+  color: #a64b2f;
+  font-size: 0.8125rem;
+  margin-top: 0.35rem;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) ~ .field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.field-input:user-valid:not([type='checkbox']):not([type='radio']) {
+  border-color: #1e4f42;
+}
+
+/* Visually hidden live region */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle UI entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.24s ease-out both;
+}
+
+/* Leaflet map polish */
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  border-radius: 0.5rem;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgba(20, 20, 19, 0.12);
+  border: 1px solid #E3E1DC;
+}
+
+/* Subtle custom scrollbars for sleek executive workspace */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D3CE;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B4B2AA;
+}
