@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { hashPassword, newId } from './crypto.js';
@@ -7,7 +8,10 @@ import { calculateTripBudget } from './budgetEngine.js';
 import { generatePackingChecklist } from './packingEngine.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_FILE = path.join(__dirname, '..', 'data', 'demo-db.json');
+// Use writable temp directory on serverless platforms (e.g., Vercel) where repo fs is read-only
+const DB_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'trippilot-demo-db.json')
+  : path.join(__dirname, '..', 'data', 'demo-db.json');
 
 let state = {
   users: [],

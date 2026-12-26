@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   CalendarClock,
   CloudRain,
-  Compass,
   Luggage,
   Map as MapIcon,
   MessageSquareText,

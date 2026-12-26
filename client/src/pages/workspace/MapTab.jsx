@@ -3,6 +3,15 @@ import L from 'leaflet';
 import { BedDouble, Clock, MapPin, Navigation, Route } from 'lucide-react';
 import { formatINR } from '../../utils/format';
 
+function escapeHtml(value = '') {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export function MapTab({ trip }) {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -119,9 +128,9 @@ export function MapTab({ trip }) {
         .addTo(map)
         .bindPopup(
           `<div style="min-width:180px">
-            <strong style="color:#141413;font-size:13px">${pt.label}</strong>
-            <div style="color:#1E4F42;font-size:11px;font-weight:600;margin-top:2px">${pt.sublabel || ''}</div>
-            ${pt.description ? `<p style="color:#5C5B55;font-size:11px;margin:6px 0 0">${pt.description}</p>` : ''}
+            <strong style="color:#141413;font-size:13px">${escapeHtml(pt.label)}</strong>
+            <div style="color:#1E4F42;font-size:11px;font-weight:600;margin-top:2px">${escapeHtml(pt.sublabel || '')}</div>
+            ${pt.description ? `<p style="color:#5C5B55;font-size:11px;margin:6px 0 0">${escapeHtml(pt.description)}</p>` : ''}
           </div>`
         );
 

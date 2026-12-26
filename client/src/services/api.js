@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
 
 const TOKEN_KEY = 'trippilot_auth_token';
 
@@ -19,6 +19,13 @@ export function setStoredToken(token) {
   }
 }
 
+function buildNetworkError() {
+  if (import.meta.env.DEV) {
+    return 'Unable to reach TripPilot AI server. Please make sure the backend is running on port 5000.';
+  }
+  return 'Unable to reach the TripPilot AI API. Verify the deployed backend URL is configured in VITE_API_BASE_URL and allows this domain via CORS.';
+}
+
 export async function apiRequest(path, { method = 'GET', body, auth = true } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (auth) {
@@ -34,8 +41,19 @@ export async function apiRequest(path, { method = 'GET', body, auth = true } = {
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    const err = new Error('Unable to reach TripPilot AI server. Please make sure the backend is running on port 5000.');
+    const err = new Error(buildNetworkError());
     err.status = 0;
+    throw err;
+  }
+
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    const err = new Error(
+      import.meta.env.DEV
+        ? 'API returned a non-JSON response. Confirm the Express backend is running on port 5000.'
+        : 'Backend API is not connected to this deployment (received HTML instead of JSON). Set VITE_API_BASE_URL to your deployed Express backend URL.'
+    );
+    err.status = res.status || 502;
     throw err;
   }
 

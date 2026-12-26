@@ -13,10 +13,11 @@ import { TripWorkspacePage } from './pages/TripWorkspacePage';
 import { ProfilePage } from './pages/ProfilePage';
 
 export default function App() {
+  const routerBase = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '') || '/';
   return (
     <ToastProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={routerBase}>
           <Routes>
             <Route element={<MainLayout />}>
               <Route path="/" element={<LandingPage />} />
