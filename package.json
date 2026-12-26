@@ -1,0 +1,14 @@
+{
+  "name": "trippilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TripPilot AI — Full-stack Intelligent AI Travel Agent",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "start:server": "npm --prefix server start",
+    "build:client": "npm --prefix client run build",
+    "test:server": "npm --prefix server test"
+  }
+}
